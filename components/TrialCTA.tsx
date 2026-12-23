@@ -1,24 +1,27 @@
 "use client";
 
-import { miniAppLink } from "@/lib/site";
+import { deepLink } from "@/lib/site";
 import { trackCta } from "@/lib/track";
 
-/** CTA лид-магнита: ведёт сразу в мини-апп на пробный расклад (startapp=trial) */
+/**
+ * CTA лид-магнита: ведёт сразу в мини-апп на пробный расклад.
+ * Метка обязана начинаться с web_tarot_ / web_en_tarot_: по ней приложение открывает расклад.
+ */
 export default function TrialCTA({
   cta,
   children,
   ghost = false,
   className = "",
-  page = "tarot-free",
+  page = "tarot_free",
 }: {
   cta: string;
-  /** Страница для аналитики (по умолчанию — лендинг пробного расклада) */
-  page?: string;
+  /** Страница-источник: tarot_* или en_tarot_* */
+  page?: `tarot_${string}` | `en_tarot_${string}`;
   children: React.ReactNode;
   ghost?: boolean;
   className?: string;
 }) {
-  const href = miniAppLink("trial");
+  const href = deepLink(page, cta);
   const onClick = () => trackCta(page, cta);
 
   if (ghost) {

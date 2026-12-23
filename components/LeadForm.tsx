@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BOT_USERNAME } from "@/lib/site";
+import { miniAppLink } from "@/lib/site";
 import { trackGoal } from "@/lib/track";
 
 type LeadResult = {
@@ -77,7 +77,7 @@ export default function LeadForm() {
     }
   }
 
-  const botHref = result ? `https://t.me/${BOT_USERNAME}?start=lead_${result.leadId}` : "#";
+  const botHref = result ? miniAppLink(`lead_${result.leadId}`) : "#";
 
   return (
     <div className="shell">

@@ -51,7 +51,7 @@ export default function TarotFreePage() {
             bank card, no forms.
           </p>
           <div className="mt-8 flex justify-center">
-            <TrialCTA cta="hero">Get my free reading</TrialCTA>
+            <TrialCTA page="en_tarot_free" cta="hero">Get my free reading</TrialCTA>
           </div>
           <p className="mt-3 text-xs text-ink-soft/70">
             One trial for new users · no birth data required
@@ -119,8 +119,8 @@ export default function TarotFreePage() {
             with the free reading — explore the rest inside.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <TrialCTA cta="bottom">Get my free reading</TrialCTA>
-            <TrialCTA cta="bottom-ghost" ghost>
+            <TrialCTA page="en_tarot_free" cta="bottom">Get my free reading</TrialCTA>
+            <TrialCTA page="en_tarot_free" cta="bottom-ghost" ghost>
               Open in Telegram
             </TrialCTA>
           </div>

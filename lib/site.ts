@@ -8,15 +8,16 @@ export const SITE_NAME = "AstroOrbi";
 
 /**
  * Сквозная атрибуция (ТЗ §2): каждый deep-link формируется как
- * t.me/<bot>?start=web_{page_slug}_{cta_id} — источник доезжает до оплаты.
- * Параметр start у Telegram ограничен 64 символами [A-Za-z0-9_-].
+ * t.me/<bot>?startapp=web_{page_slug}_{cta_id} — открывает сразу Mini App (без чата
+ * с ботом и кнопки «Старт»), источник доезжает до оплаты.
+ * Параметр у Telegram ограничен 64 символами [A-Za-z0-9_-].
  */
 export function deepLink(pageSlug: string, ctaId: string): string {
   const start = `web_${pageSlug}_${ctaId}`
     .toLowerCase()
     .replace(/[^a-z0-9_-]/g, "")
     .slice(0, 64);
-  return `https://t.me/${BOT_USERNAME}?start=${start}`;
+  return miniAppLink(start);
 }
 
 /** Тарифы — зеркалят SUBSCRIPTION_PRICES бэкенда (не менять в одностороннем порядке). */

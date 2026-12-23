@@ -71,7 +71,7 @@ export default function KartaPage({ params }: { params: { id: string } }) {
           трактовкой бесплатный, прямо в Telegram.
         </p>
         <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <TrialCTA page="karta" cta="card_page">
+          <TrialCTA page="tarot_karta" cta="card_page">
             Получить бесплатный расклад
           </TrialCTA>
           <Link

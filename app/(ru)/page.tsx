@@ -5,7 +5,8 @@ import Reveal from "@/components/Reveal";
 import CTA from "@/components/CTA";
 import LeadForm from "@/components/LeadForm";
 import FAQ from "@/components/FAQ";
-import { deepLink } from "@/lib/site";
+import BotLink from "@/components/BotLink";
+import HeroCalculator from "@/components/calculators/HeroCalculator";
 
 export const metadata: Metadata = {
   title: "Натальная карта с точностью NASA — AI-астролог AstroOrbi в Telegram",
@@ -15,12 +16,12 @@ export const metadata: Metadata = {
 };
 
 const FEATURES = [
-  { title: "Натальная карта", text: "10 планет, дома, аспекты — и живой разбор, написанный под вас, а не шаблон.", cta: "features_natal", href: "/natal-chart", anchor: "Подробнее о натальной карте" },
-  { title: "Совместимость", text: "Синастрия по двум полным картам: любовь, деньги, быт, кризисные точки.", cta: "features_compat", href: "/compatibility", anchor: "Подробнее о совместимости" },
-  { title: "Матрица судьбы", text: "22 аркана по дате рождения: предназначение, род, кармические задачи.", cta: "features_matrix", href: "/matrix", anchor: "Подробнее о матрице судьбы" },
-  { title: "Соляр", text: "Прогноз на личный год от дня рождения до дня рождения — по точному моменту возвращения Солнца.", cta: "features_solar", href: "/solar-return", anchor: "Подробнее о соляре" },
-  { title: "Важные даты", text: "Лунные фазы и транзиты, наложенные на дома вашей карты: когда действовать, когда ждать.", cta: "features_dates", href: "/horoscope", anchor: "Подробнее о гороскопах" },
-  { title: "Oracle", text: "Задайте любой вопрос — AI ответит, опираясь на вашу карту, а не на общие слова.", cta: "features_oracle", href: "/about", anchor: "Подробнее об Oracle" },
+  { title: "Натальная карта", text: "10 планет, дома, аспекты — и живой разбор, написанный под вас, а не шаблон.", page: "natal", cta: "home_features", href: "/natal-chart", anchor: "Подробнее о натальной карте" },
+  { title: "Совместимость", text: "Синастрия по двум полным картам: любовь, деньги, быт, кризисные точки.", page: "home", cta: "features_compat", href: "/compatibility", anchor: "Подробнее о совместимости" },
+  { title: "Матрица судьбы", text: "22 аркана по дате рождения: предназначение, род, кармические задачи.", page: "matrix", cta: "home_features", href: "/matrix", anchor: "Подробнее о матрице судьбы" },
+  { title: "Соляр", text: "Прогноз на личный год от дня рождения до дня рождения — по точному моменту возвращения Солнца.", page: "home", cta: "features_solar", href: "/solar-return", anchor: "Подробнее о соляре" },
+  { title: "Важные даты", text: "Лунные фазы и транзиты, наложенные на дома вашей карты: когда действовать, когда ждать.", page: "home", cta: "features_dates", href: "/horoscope", anchor: "Подробнее о гороскопах" },
+  { title: "Oracle", text: "Задайте любой вопрос — AI ответит, опираясь на вашу карту, а не на общие слова.", page: "home", cta: "features_oracle", href: "/about", anchor: "Подробнее об Oracle" },
 ];
 
 const HOME_FAQ = [
@@ -35,34 +36,30 @@ export default function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="mx-auto grid min-h-[100dvh] max-w-6xl items-center gap-12 px-4 pb-16 pt-32 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-28 lg:min-h-[100dvh] lg:grid-cols-2 lg:pt-32">
         <div>
           <p className="eyebrow">
             <span className="h-1.5 w-1.5 rounded-full grad-line" />
             AI-астролог в Telegram
           </p>
-          <h1 className="mt-6 font-display text-4xl leading-[1.12] md:text-5xl">
-            Твоя натальная карта с точностью NASA — <span className="grad-text">за 2 минуты</span> в Telegram
+          <h1 className="mt-4 font-display text-[27px] leading-[1.15] md:mt-6 md:text-5xl md:leading-[1.12]">
+            Твоя натальная карта с точностью NASA — <span className="grad-text">по дате рождения</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Расчёт Swiss Ephemeris по эфемеридам NASA. Интерпретации пишет AI — под вашу карту,
-            ваш возраст и ваши вопросы. Без установки приложения.
+          <p className="mt-4 max-w-xl leading-relaxed text-muted md:mt-6 md:text-lg">
+            Введите дату — ваши Солнце и Луна появятся сразу здесь. Полный разбор карты — в Telegram,
+            без установки приложения.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <CTA page="home" cta="hero">Построить карту бесплатно</CTA>
-            <a
-              href="#demo"
-              className="group inline-flex items-center gap-3 rounded-full border border-hairline bg-white/[0.04] px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:border-iris/40"
-            >
-              Посмотреть пример разбора
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition-transform duration-300 ease-out-strong group-hover:translate-y-0.5">
-                ↓
-              </span>
+          <div className="mt-6 max-w-xl md:mt-8">
+            <HeroCalculator />
+          </div>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <BotLink page="natal" cta="home_hero" className="text-iris hover:underline">
+              Сразу открыть в Telegram ↗
+            </BotLink>
+            <a href="#demo" className="text-muted hover:text-ink">
+              Пример разбора ↓
             </a>
           </div>
-          <p className="mt-6 text-xs text-muted">
-            Бесплатно · Точность NASA JPL · Результат за минуту
-          </p>
         </div>
         <div className="flex justify-center">
           <NatalWheel slowSpin size={440} />
@@ -106,7 +103,7 @@ export default function HomePage() {
                   </article>
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-void/55 p-6 text-center">
                     <p className="text-sm text-ink">Ещё 8 планет — в вашей карте</p>
-                    <CTA page="home" cta="demo_unlock">Открыть свою</CTA>
+                    <CTA page="natal" cta="home_demo">Открыть свою</CTA>
                   </div>
                 </div>
               </div>
@@ -161,9 +158,9 @@ export default function HomePage() {
                   <Link href={f.href} className="text-sm text-muted hover:text-ink">
                     {f.anchor}
                   </Link>
-                  <a href={deepLink("home", f.cta)} className="text-sm text-iris hover:underline">
+                  <BotLink page={f.page} cta={f.cta} className="text-sm text-iris hover:underline">
                     Попробовать ↗
-                  </a>
+                  </BotLink>
                 </div>
               </div>
             </Reveal>
@@ -267,7 +264,7 @@ export default function HomePage() {
             Постройте натальную карту бесплатно — интерпретация трёх ключевых точек в подарок.
           </p>
           <div className="mt-8 flex justify-center">
-            <CTA page="home" cta="final">Построить карту бесплатно</CTA>
+            <CTA page="natal" cta="home_final">Построить карту бесплатно</CTA>
           </div>
         </Reveal>
       </section>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SIGNS } from "@/lib/zodiac";
-import { deepLink } from "@/lib/site";
+import BotLink from "@/components/BotLink";
 import { localePath, ctaPage, type Locale } from "@/lib/i18n";
 
 const T = {
@@ -51,12 +51,13 @@ export default function Footer({ locale = "ru" }: { locale?: Locale }) {
             Astro <span className="grad-text">Orb</span>
           </p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{t.tagline}</p>
-          <a
-            href={deepLink(ctaPage(locale, "footer"), "open")}
+          <BotLink
+            page={ctaPage(locale, "footer")}
+            cta="open"
             className="mt-5 inline-block rounded-full border border-hairline px-4 py-2 text-sm text-ink transition-colors duration-200 hover:border-iris/40"
           >
             {t.open}
-          </a>
+          </BotLink>
         </div>
 
         <div>

@@ -4,7 +4,9 @@ import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import NatalWheel from "@/components/NatalWheel";
 import FAQ from "@/components/FAQ";
-import { deepLink, pageOg } from "@/lib/site";
+import { pageOg } from "@/lib/site";
+import BotLink from "@/components/BotLink";
+import HeroCalculator from "@/components/calculators/HeroCalculator";
 
 export const metadata: Metadata = {
   title: "Free Birth Chart with NASA-grade Precision — AstroOrbi AI Astrologer",
@@ -15,12 +17,12 @@ export const metadata: Metadata = {
 };
 
 const FEATURES = [
-  { title: "Birth chart", text: "10 planets, houses, aspects — and a living reading written for you, not a template.", cta: "features_natal", href: "/en/natal-chart", anchor: "More about the birth chart" },
-  { title: "Compatibility", text: "Synastry from two full charts: love, money, everyday life, crisis points.", cta: "features_compat", href: "/en/compatibility", anchor: "More about compatibility" },
-  { title: "Destiny matrix", text: "22 arcana from your birth date: calling, family line, karmic lessons.", cta: "features_matrix", href: "/en/matrix", anchor: "More about the matrix" },
-  { title: "Solar Return", text: "A forecast for your personal year — from birthday to birthday, timed to the exact solar return.", cta: "features_solar", href: "/en/solar-return", anchor: "More about Solar Return" },
-  { title: "Horoscopes", text: "Daily, weekly and monthly forecasts mapped onto the houses of your own chart.", cta: "features_dates", href: "/en/horoscope", anchor: "More about horoscopes" },
-  { title: "Oracle", text: "Ask anything — the AI answers from your chart, not from generic phrases.", cta: "features_oracle", href: "/en/about", anchor: "More about Oracle" },
+  { title: "Birth chart", text: "10 planets, houses, aspects — and a living reading written for you, not a template.", page: "en_natal", cta: "home_features", href: "/en/natal-chart", anchor: "More about the birth chart" },
+  { title: "Compatibility", text: "Synastry from two full charts: love, money, everyday life, crisis points.", page: "en_home", cta: "features_compat", href: "/en/compatibility", anchor: "More about compatibility" },
+  { title: "Destiny matrix", text: "22 arcana from your birth date: calling, family line, karmic lessons.", page: "en_matrix", cta: "home_features", href: "/en/matrix", anchor: "More about the matrix" },
+  { title: "Solar Return", text: "A forecast for your personal year — from birthday to birthday, timed to the exact solar return.", page: "en_home", cta: "features_solar", href: "/en/solar-return", anchor: "More about Solar Return" },
+  { title: "Horoscopes", text: "Daily, weekly and monthly forecasts mapped onto the houses of your own chart.", page: "en_home", cta: "features_dates", href: "/en/horoscope", anchor: "More about horoscopes" },
+  { title: "Oracle", text: "Ask anything — the AI answers from your chart, not from generic phrases.", page: "en_home", cta: "features_oracle", href: "/en/about", anchor: "More about Oracle" },
 ];
 
 const HOME_FAQ = [
@@ -34,23 +36,27 @@ const HOME_FAQ = [
 export default function EnHome() {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-28 lg:grid-cols-2 lg:pt-32">
         <div>
           <p className="eyebrow">AI astrologer in Telegram</p>
-          <h1 className="mt-5 font-display text-4xl leading-[1.12] md:text-5xl">
+          <h1 className="mt-4 font-display text-[27px] leading-[1.15] md:mt-5 md:text-5xl md:leading-[1.12]">
             Your birth chart with <span className="grad-text">NASA-grade precision</span> — free
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted">
-            Enter your birth date — get the chart wheel, your Sun, Moon and ascendant right on this
-            page. The full AI reading is waiting in the Mini App.
+          <p className="mt-4 max-w-xl leading-relaxed text-muted md:mt-5 md:text-lg">
+            Enter your birth date — your Sun and Moon appear right here. The full chart reading opens
+            in Telegram, no app install.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <CTA page="en_home" cta="hero">Build my chart free</CTA>
-            <Link href="/en/natal-chart" className="text-sm text-iris hover:underline">
-              Try the calculator →
+          <div className="mt-6 max-w-xl md:mt-8">
+            <HeroCalculator locale="en" />
+          </div>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <BotLink page="en_natal" cta="home_hero" className="text-iris hover:underline">
+              Open in Telegram ↗
+            </BotLink>
+            <Link href="/en/natal-chart" className="text-muted hover:text-ink">
+              Chart with wheel and ascendant →
             </Link>
           </div>
-          <p className="mt-5 text-sm text-muted">Free · NASA JPL precision · Result in a minute</p>
         </div>
         <div className="flex justify-center">
           <NatalWheel slowSpin size={420} />
@@ -71,9 +77,9 @@ export default function EnHome() {
                   <Link href={f.href} className="text-muted transition-colors hover:text-ink">
                     {f.anchor}
                   </Link>
-                  <a href={deepLink("en_home", f.cta)} className="text-iris hover:underline">
+                  <BotLink page={f.page} cta={f.cta} className="text-iris hover:underline">
                     Try ↗
-                  </a>
+                  </BotLink>
                 </div>
               </div>
             </Reveal>
@@ -90,7 +96,7 @@ export default function EnHome() {
             Two minutes from birth date to a living reading. No sign-up on the site, no app install.
           </p>
           <div className="mt-8 flex justify-center">
-            <CTA page="en_home" cta="final">Open AstroOrbi</CTA>
+            <CTA page="en_natal" cta="home_final">Open AstroOrbi</CTA>
           </div>
         </Reveal>
       </section>
